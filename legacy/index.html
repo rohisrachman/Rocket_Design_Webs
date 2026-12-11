@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rocket Design — Data. Story. Impact.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0efec;
+      --purple: #6B1FC8;
+      --lime: #A8C428;
+      --dark: #111111;
+      --mid: #505050;
+      --muted: #999;
+      --border: rgba(0,0,0,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      font-family: 'Inter', -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── GRID OVERLAY ── */
+    .grid-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.032) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 64px;
+      background: rgba(240,239,236,0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { height: 38px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      color: var(--muted); letter-spacing: 0.1px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta {
+      background: var(--dark) !important; color: #fff !important;
+      padding: 9px 22px; border-radius: 50px;
+      font-size: 13px !important; font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--purple) !important; }
+
+    /* ── SECTION BASE ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 0 64px;
+    }
+
+    /* Hero content column — stays left, away from ornaments */
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 540px;
+      padding-top: 68px;
+    }
+
+    /* ── GEOMETRY RING SVG ── */
+    .hero-geometry {
+      position: absolute;
+      width: 820px; height: 820px;
+      top: 50%; right: -160px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── ORNAMENT: DASHBOARD (top-right) ── */
+    .orn-dashboard {
+      position: absolute;
+      top: 88px; right: -18px;
+      width: 220px;
+      background: #18181b;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 8px 20px rgba(0,0,0,0.25);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .orn-win-dots { display:flex; gap:5px; margin-bottom:14px; }
+    .orn-win-dot { width:9px; height:9px; border-radius:50%; }
+    .orn-win-dot.r { background:#ff5f57; }
+    .orn-win-dot.y { background:#ffbd2e; }
+    .orn-win-dot.g { background:#28c840; }
+    .orn-dash-label {
+      font-size:9px; font-weight:700; color:rgba(255,255,255,0.32);
+      letter-spacing:2px; text-transform:uppercase;
+      font-family:'Inter',sans-serif; margin-bottom:10px;
+    }
+    .orn-kpi-row { display:flex; gap:16px; margin-bottom:14px; }
+    .orn-kpi { display:flex; flex-direction:column; gap:3px; }
+    .orn-kpi-val {
+      font-size:22px; font-weight:900; color:#fff;
+      line-height:1; letter-spacing:-1.5px; font-family:'Inter',sans-serif;
+    }
+    .orn-kpi-val .unit { font-size:12px; color:#A8C428; font-weight:700; letter-spacing:0; }
+    .orn-kpi-lbl { font-size:9px; color:rgba(255,255,255,0.28); font-family:'Inter',sans-serif; }
+    .orn-divider { height:1px; background:rgba(255,255,255,0.07); margin-bottom:12px; }
+    .orn-bar-chart { display:flex; gap:5px; align-items:flex-end; height:44px; }
+    .orn-bar { flex:1; border-radius:3px 3px 0 0; background:rgba(107,31,200,0.25); }
+    .orn-bar.hi  { background:#6B1FC8; }
+    .orn-bar.mid { background:rgba(107,31,200,0.6); }
+    .orn-bar.lo  { background:rgba(107,31,200,0.22); }
+    .orn-chart-foot {
+      font-size:8px; color:rgba(255,255,255,0.18);
+      font-family:'Inter',sans-serif; letter-spacing:1px;
+      text-align:right; margin-top:6px;
+    }
+
+    /* ── ORNAMENT: COMPASS SVG (bottom-left) ── */
+    .orn-compass {
+      position: absolute;
+      bottom: -90px; left: -90px;
+      width: 280px; height: 280px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* ── ORNAMENT: PEN (right, vertical) ── */
+    .orn-pen {
+      position: absolute;
+      right: 250px; top: 88px;
+      display: flex; flex-direction: column; align-items: center;
+      pointer-events: none; z-index: 4;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.22));
+    }
+    .pen-cap {
+      width:12px; height:12px;
+      border-radius:50% 50% 0 0 / 60% 60% 0 0;
+      background:linear-gradient(to right,#bbb,#eee,#bbb);
+    }
+    .pen-body {
+      width:13px; height:160px;
+      background:linear-gradient(to right,#4a1490,#8B35D6,#4a1490);
+      position:relative;
+    }
+    .pen-body::after {
+      content:''; position:absolute;
+      left:3px; top:24px; width:2px; height:90px;
+      background:rgba(255,255,255,0.11); border-radius:1px;
+    }
+    .pen-band {
+      width:13px; height:10px;
+      background:linear-gradient(to right,#888,#ddd,#888);
+    }
+    .pen-grip {
+      width:13px; height:32px;
+      background:linear-gradient(to right,#1a1a1a,#333,#1a1a1a);
+      border-radius:0 0 2px 2px;
+    }
+    .pen-taper {
+      width:0; height:0;
+      border-left:6.5px solid transparent;
+      border-right:6.5px solid transparent;
+      border-top:20px solid #1f1f1f;
+    }
+    .pen-tip {
+      width:2px; height:10px;
+      background:linear-gradient(to bottom,#aaa,#eee);
+      border-radius:0 0 1px 1px;
+    }
+
+    /* ── ORNAMENT: BRUSH (bottom-left, angled) ── */
+    .orn-brush {
+      position: absolute;
+      left: 42px; bottom: 110px;
+      display: flex; flex-direction: column; align-items: center;
+      pointer-events: none; z-index: 4;
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.18));
+    }
+    .brush-handle {
+      width:11px; height:158px;
+      background:linear-gradient(to right,#7a5010,#C8882A,#7a5010);
+      border-radius:5px 5px 0 0;
+    }
+    .brush-ferrule {
+      width:14px; height:18px;
+      background:linear-gradient(to right,#777,#d8d8d8,#777);
+      border-radius:1px;
+    }
+    .brush-belly {
+      width:12px; height:28px;
+      background:linear-gradient(to right,#2a2a2a,#555,#2a2a2a);
+    }
+    .brush-tip {
+      width:0; height:0;
+      border-left:6px solid transparent;
+      border-right:6px solid transparent;
+      border-top:24px solid #1a1a1a;
+    }
+
+    /* ── ORNAMENT: DATA PAGE (bottom-right) ── */
+    .orn-datapage {
+      position: absolute;
+      bottom: 64px; right: 50px;
+      width: 162px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 13px 13px 15px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.07);
+      pointer-events: none; z-index: 4;
+    }
+    .dp-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .dp-title {
+      font-size:8px; font-weight:800; color:#bbb;
+      letter-spacing:1.5px; text-transform:uppercase; font-family:'Inter',sans-serif;
+    }
+    .dp-dot { width:6px; height:6px; border-radius:50%; background:#A8C428; }
+    .dp-bars { display:flex; flex-direction:column; gap:7px; }
+    .dp-bar-row { display:flex; align-items:center; gap:6px; }
+    .dp-bar-lbl {
+      font-size:7px; color:#bbb; font-family:'Inter',sans-serif;
+      width:22px; flex-shrink:0; text-align:right;
+    }
+    .dp-track { flex:1; height:5px; background:#f2f0ed; border-radius:3px; overflow:hidden; }
+    .dp-fill  { height:100%; border-radius:3px; }
+
+    /* ruler */
+    .ruler {
+      position: absolute; top: 84px; left: 64px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .ruler-item { display: flex; align-items: center; gap: 5px; }
+    .ruler-num  { font-size: 9px; font-weight: 600; color: rgba(0,0,0,0.2); letter-spacing: 1px; }
+    .ruler-dot  { width: 4px; height: 4px; border-radius: 50%; background: rgba(0,0,0,0.12); }
+    .ruler-dot.active { background: var(--purple); box-shadow: 0 0 0 3px rgba(107,31,200,0.14); }
+
+    /* badge — outline style, less heavy */
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid rgba(107,31,200,0.28); color: var(--purple);
+      background: rgba(107,31,200,0.05);
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 50px; margin-bottom: 22px;
+    }
+    .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+
+    /* headline — tighter scale */
+    .hero-headline {
+      font-size: clamp(50px, 5.2vw, 72px);
+      font-weight: 900; line-height: 0.96; letter-spacing: -3px;
+      color: var(--dark); margin-bottom: 22px;
+    }
+    .hero-headline .lime-bg {
+      background: var(--lime); color: var(--dark);
+      padding: 2px 10px; border-radius: 8px; display: inline;
+    }
+
+    /* body copy */
+    .hero-sub {
+      font-size: 14.5px; line-height: 1.75; color: var(--mid);
+      max-width: 400px; margin-bottom: 36px;
+    }
+    .hero-sub .hl { color: var(--dark); font-weight: 600; }
+
+    .hero-actions { display: flex; gap: 12px; align-items: center; }
+
+    .btn-primary {
+      background: var(--purple); color: #fff;
+      padding: 12px 26px; border-radius: 50px;
+      font-size: 13px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #5a18a8; transform: translateY(-1px); }
+
+    .btn-secondary {
+      color: var(--mid); font-size: 13px; font-weight: 600;
+      text-decoration: none; display: flex; align-items: center; gap: 8px;
+      transition: color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--dark); }
+
+    .btn-arrow {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.14);
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover .btn-arrow { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+    /* side ruler */
+    .side-ruler {
+      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .side-ruler span { font-size: 8px; color: var(--muted); letter-spacing: 2px; writing-mode: vertical-lr; font-weight: 500; opacity: 0.5; }
+    .side-ruler-line { width: 1px; height: 40px; background: var(--muted); opacity: 0.18; }
+
+    /* ── SECTION COMMON ── */
+    .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-num { font-size: 10px; font-weight: 700; color: var(--purple); letter-spacing: 2.5px; text-transform: uppercase; }
+    .section-line { width: 28px; height: 1px; background: var(--purple); opacity: 0.35; }
+    .section-title {
+      font-size: clamp(32px, 3.2vw, 48px);
+      font-weight: 900; letter-spacing: -2px; line-height: 1.0; color: var(--dark);
+    }
+    .section-title .accent { color: var(--purple); }
+
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 64px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 9px; color: var(--muted); font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .scroll-line { width: 28px; height: 1px; background: var(--muted); opacity: 0.3; }
+
+    /* ── SERVICES ── */
+    #services { padding: 92px 64px; border-top: 1px solid var(--border); }
+
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 40px; gap: 40px;
+    }
+    .services-header-left .section-title { margin-top: 8px; }
+    .services-desc { font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 240px; flex-shrink: 0; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    .service-card {
+      background: var(--bg); padding: 26px 20px 28px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: background 0.28s; cursor: default; position: relative;
+    }
+    .service-card:hover { background: var(--purple); }
+    .service-card:hover .service-num  { color: rgba(255,255,255,0.28); }
+    .service-card:hover .service-name { color: #fff; }
+    .service-card:hover .service-desc { color: rgba(255,255,255,0.62); }
+    .service-card:hover .service-icon-wrap { background: rgba(255,255,255,0.1); }
+
+    .service-num {
+      position: absolute; top: 20px; right: 18px;
+      font-size: 10px; font-weight: 700; color: rgba(0,0,0,0.12); transition: color 0.28s;
+    }
+    .service-icon-wrap {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: rgba(107,31,200,0.07);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; transition: background 0.28s; margin-bottom: 4px;
+    }
+    .service-name { font-size: 13.5px; font-weight: 800; color: var(--dark); line-height: 1.25; letter-spacing: -0.2px; transition: color 0.28s; }
+    .service-desc { font-size: 11.5px; line-height: 1.6; color: var(--muted); transition: color 0.28s; }
+
+    /* ── MANIFESTO ── */
+    #manifesto {
+      padding: 120px 60px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .manifesto-left { position: relative; }
+
+    .manifesto-quote {
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 32px;
+    }
+
+    .manifesto-quote .accent { color: var(--purple); }
+    .manifesto-quote .lime { color: var(--lime); }
+
+    .manifesto-body {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--mid);
+      margin-bottom: 16px;
+    }
+
+    .manifesto-body .hl { color: var(--purple); font-weight: 600; }
+
+    .manifesto-right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+
+    .stat-number {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .stat-number .unit { font-size: 28px; color: var(--purple); }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* deco element for manifesto */
+    .manifesto-deco {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 1px solid rgba(107,31,200,0.12);
+      top: -80px; right: -60px;
+      pointer-events: none;
+    }
+
+    .manifesto-deco::before {
+      content: '';
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(168,196,40,0.2);
+    }
+
+    /* ── MANIFESTO refined ── */
+    #manifesto { padding: 92px 64px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; overflow: hidden; }
+    .manifesto-quote { font-size: clamp(30px, 3vw, 44px); font-weight: 900; line-height: 1.05; letter-spacing: -2px; margin-top: 12px; margin-bottom: 26px; }
+    .manifesto-body { font-size: 13.5px; line-height: 1.8; color: var(--mid); margin-bottom: 13px; }
+    .manifesto-body .hl { color: var(--dark); font-weight: 600; }
+    .manifesto-right { padding-top: 46px; }
+    .stat-row { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .stat-row:first-child { padding-top: 0; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-number { font-size: 50px; font-weight: 900; letter-spacing: -4px; color: var(--dark); line-height: 1; flex-shrink: 0; min-width: 88px; }
+    .stat-number .unit { font-size: 24px; color: var(--purple); }
+    .stat-label { font-size: 12.5px; color: var(--muted); line-height: 1.55; padding-top: 10px; }
+
+    /* ── PROCESS ── */
+    #process { padding: 92px 64px; border-top: 1px solid var(--border); }
+
+    .process-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+    .process-header .section-title { margin-top: 8px; }
+    .process-header-right { font-size: 12px; color: var(--muted); max-width: 180px; text-align: right; line-height: 1.6; }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    .process-step { padding: 34px 24px 30px; border-right: 1px solid var(--border); position: relative; transition: background 0.2s; }
+    .process-step:last-child { border-right: none; }
+    .process-step:hover { background: rgba(107,31,200,0.025); }
+
+    .step-index {
+      font-size: 10px; font-weight: 700; color: var(--purple);
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .step-index::before { content: ''; display: block; width: 16px; height: 1px; background: var(--purple); opacity: 0.35; }
+    .step-title { font-size: 17px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 10px; }
+    .step-desc  { font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+    .step-connector {
+      position: absolute; top: 34px; right: -11px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--bg); border: 1.5px solid rgba(107,31,200,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; color: var(--purple); z-index: 1;
+    }
+    .process-step:last-child .step-connector { display: none; }
+
+    /* ── CTA — dark section ── */
+    #cta {
+      padding: 96px 64px;
+      border-top: 1px solid var(--border);
+      text-align: center; position: relative; overflow: hidden;
+      background: var(--dark);
+    }
+    .cta-bg-circle {
+      position: absolute; width: 680px; height: 680px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.05);
+      top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+    }
+    .cta-bg-circle::before { content: ''; position: absolute; inset: 80px; border-radius: 50%; border: 1px solid rgba(168,196,40,0.07); }
+    .cta-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid rgba(168,196,40,0.35); color: var(--lime);
+      font-size: 10px; font-weight: 700; padding: 7px 16px; border-radius: 50px;
+      margin-bottom: 28px; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .cta-headline {
+      font-size: clamp(42px, 5vw, 70px);
+      font-weight: 900; letter-spacing: -3px; line-height: 0.95;
+      max-width: 640px; margin: 0 auto 22px; color: #fff;
+    }
+    .cta-headline .accent { color: var(--lime); }
+    .cta-sub { font-size: 14px; color: rgba(255,255,255,0.42); line-height: 1.75; max-width: 380px; margin: 0 auto 44px; }
+    .cta-buttons { display: flex; gap: 12px; justify-content: center; align-items: center; }
+
+    .btn-primary-light {
+      background: #fff; color: var(--dark);
+      padding: 12px 26px; border-radius: 50px; font-size: 13px; font-weight: 700;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary-light:hover { background: var(--lime); transform: translateY(-1px); }
+
+    .btn-outline {
+      color: rgba(255,255,255,0.5); font-size: 13px; font-weight: 600;
+      text-decoration: none; padding: 12px 26px;
+      border: 1.5px solid rgba(255,255,255,0.12); border-radius: 50px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+
+    /* ── FOOTER — dark ── */
+    footer {
+      padding: 36px 64px; background: #0d0d0d;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 1;
+    }
+    .footer-logo { height: 30px; filter: brightness(0) invert(1); opacity: 0.5; }
+
+    .footer-tagline {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .footer-tagline { font-size: 11px; color: rgba(255,255,255,0.25); font-style: italic; }
+    .footer-copy    { font-size: 11px; color: rgba(255,255,255,0.2); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .orn-pen { display: none; }
+      .orn-datapage { display: none; }
+      .hero-geometry { right: -220px; }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 0 24px; }
+      .hero-content { padding-top: 80px; max-width: 100%; }
+      .orn-dashboard, .orn-brush, .orn-compass, .hero-geometry { display: none; }
+      #services, #manifesto, #process, #cta, footer { padding-left: 24px; padding-right: 24px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      #manifesto { grid-template-columns: 1fr; gap: 48px; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (max-width: 540px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+
+  <!-- NAV -->
+  <nav>
+    <img src="Asset 1.png" alt="The Rocket Design" class="nav-logo" />
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#manifesto">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#cta" class="nav-cta">Let's Talk</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <!-- ── GEOMETRY RING ── -->
+    <svg class="hero-geometry" viewBox="0 0 820 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="410" cy="410" r="390" stroke="rgba(0,0,0,0.07)" stroke-width="1"/>
+      <circle cx="410" cy="410" r="310" stroke="rgba(0,0,0,0.055)" stroke-width="1"/>
+      <circle cx="410" cy="410" r="210" stroke="rgba(0,0,0,0.045)" stroke-width="1"/>
+      <circle cx="410" cy="410" r="110" stroke="rgba(0,0,0,0.04)" stroke-width="1"/>
+      <line x1="0"   y1="410" x2="820" y2="410" stroke="rgba(0,0,0,0.055)" stroke-width="1"/>
+      <line x1="410" y1="0"   x2="410" y2="820" stroke="rgba(0,0,0,0.055)" stroke-width="1"/>
+      <line x1="134" y1="134" x2="686" y2="686" stroke="rgba(0,0,0,0.028)" stroke-width="1"/>
+      <line x1="686" y1="134" x2="134" y2="686" stroke="rgba(0,0,0,0.028)" stroke-width="1"/>
+      <g transform="translate(410,410)">
+        <!-- major ticks every 30° -->
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(0)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(30)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(60)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(90)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(120)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(150)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(180)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(210)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(240)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(270)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(300)"/>
+        <line x1="0" y1="-390" x2="0" y2="-372" stroke="rgba(0,0,0,0.10)" stroke-width="1.2" transform="rotate(330)"/>
+        <!-- minor ticks every 10° -->
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(10)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(20)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(40)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(50)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(70)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(80)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(100)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(110)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(130)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(140)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(160)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(170)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(190)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(200)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(220)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(230)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(250)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(260)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(280)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(290)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(310)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(320)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(340)"/>
+        <line x1="0" y1="-390" x2="0" y2="-380" stroke="rgba(0,0,0,0.06)" stroke-width="1" transform="rotate(350)"/>
+        <!-- center crosshair dot -->
+        <circle cx="0" cy="0" r="4" fill="none" stroke="rgba(107,31,200,0.2)" stroke-width="1"/>
+        <circle cx="0" cy="0" r="1.5" fill="rgba(107,31,200,0.25)"/>
+      </g>
+    </svg>
+
+    <!-- ── DASHBOARD (top-right, partially cropped) ── -->
+    <div class="orn-dashboard">
+      <div class="orn-win-dots">
+        <span class="orn-win-dot r"></span>
+        <span class="orn-win-dot y"></span>
+        <span class="orn-win-dot g"></span>
+      </div>
+      <div class="orn-dash-label">Analytics</div>
+      <div class="orn-kpi-row">
+        <div class="orn-kpi">
+          <span class="orn-kpi-val">94<span class="unit">%</span></span>
+          <span class="orn-kpi-lbl">Accuracy</span>
+        </div>
+        <div class="orn-kpi">
+          <span class="orn-kpi-val">2.4<span class="unit">k</span></span>
+          <span class="orn-kpi-lbl">Records</span>
+        </div>
+      </div>
+      <div class="orn-divider"></div>
+      <div class="orn-bar-chart">
+        <div class="orn-bar lo"  style="height:22px"></div>
+        <div class="orn-bar mid" style="height:30px"></div>
+        <div class="orn-bar hi"  style="height:44px"></div>
+        <div class="orn-bar mid" style="height:28px"></div>
+        <div class="orn-bar hi"  style="height:40px"></div>
+        <div class="orn-bar mid" style="height:34px"></div>
+        <div class="orn-bar lo"  style="height:18px"></div>
+        <div class="orn-bar hi"  style="height:44px"></div>
+      </div>
+      <div class="orn-chart-foot">Q1 — Q4 2025</div>
+    </div>
+
+    <!-- ── COMPASS SVG (bottom-left, partially cropped) ── -->
+    <svg class="orn-compass" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="140" r="136" fill="#18181b" stroke="#2a2a2e" stroke-width="3"/>
+      <circle cx="140" cy="140" r="124" fill="none" stroke="#2e2e32" stroke-width="6"/>
+      <circle cx="140" cy="140" r="117" fill="#111113"/>
+      <!-- degree ticks -->
+      <g transform="translate(140,140)">
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(0)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(10)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(20)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(30)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(40)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(50)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(60)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(70)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(80)"/>
+        <line x1="0" y1="-117" x2="0" y2="-102" stroke="rgba(255,255,255,0.7)"  stroke-width="2"   transform="rotate(90)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(100)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(110)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(120)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(130)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(140)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(150)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(160)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(170)"/>
+        <line x1="0" y1="-117" x2="0" y2="-102" stroke="rgba(255,255,255,0.7)"  stroke-width="2"   transform="rotate(180)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(190)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(200)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(210)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(220)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(230)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(240)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(250)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(260)"/>
+        <line x1="0" y1="-117" x2="0" y2="-102" stroke="rgba(255,255,255,0.7)"  stroke-width="2"   transform="rotate(270)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(280)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(290)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(300)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(310)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(320)"/>
+        <line x1="0" y1="-117" x2="0" y2="-105" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" transform="rotate(330)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(340)"/>
+        <line x1="0" y1="-117" x2="0" y2="-108" stroke="rgba(255,255,255,0.22)" stroke-width="1"   transform="rotate(350)"/>
+      </g>
+      <!-- inner rings -->
+      <circle cx="140" cy="140" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <circle cx="140" cy="140" r="44" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <!-- cardinal letters -->
+      <text x="140" y="24"  text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter,sans-serif">N</text>
+      <text x="256" y="144" text-anchor="middle" fill="#A8C428" font-size="11" font-weight="700" font-family="Inter,sans-serif">E</text>
+      <text x="140" y="262" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="11" font-weight="700" font-family="Inter,sans-serif">S</text>
+      <text x="24"  y="144" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="11" font-weight="700" font-family="Inter,sans-serif">W</text>
+      <!-- needle N (purple) -->
+      <polygon points="140,48 136,140 140,152 144,140" fill="#6B1FC8"/>
+      <!-- needle S (gray) -->
+      <polygon points="140,232 136,140 140,128 144,140" fill="rgba(255,255,255,0.25)"/>
+      <!-- center -->
+      <circle cx="140" cy="140" r="8" fill="#222"/>
+      <circle cx="140" cy="140" r="4" fill="#6B1FC8"/>
+    </svg>
+
+    <!-- ── PEN (right side, vertical) ── -->
+    <div class="orn-pen">
+      <div class="pen-cap"></div>
+      <div class="pen-body"></div>
+      <div class="pen-band"></div>
+      <div class="pen-grip"></div>
+      <div class="pen-taper"></div>
+      <div class="pen-tip"></div>
+    </div>
+
+    <!-- ── BRUSH (bottom-left, angled) ── -->
+    <div class="orn-brush">
+      <div class="brush-handle"></div>
+      <div class="brush-ferrule"></div>
+      <div class="brush-belly"></div>
+      <div class="brush-tip"></div>
+    </div>
+
+    <!-- ── DATA PAGE (bottom-right) ── -->
+    <div class="orn-datapage">
+      <div class="dp-header">
+        <span class="dp-title">Data Report</span>
+        <span class="dp-dot"></span>
+      </div>
+      <div class="dp-bars">
+        <div class="dp-bar-row">
+          <span class="dp-bar-lbl">JAN</span>
+          <div class="dp-track"><div class="dp-fill" style="width:82%;background:#6B1FC8"></div></div>
+        </div>
+        <div class="dp-bar-row">
+          <span class="dp-bar-lbl">FEB</span>
+          <div class="dp-track"><div class="dp-fill" style="width:60%;background:#6B1FC8"></div></div>
+        </div>
+        <div class="dp-bar-row">
+          <span class="dp-bar-lbl">MAR</span>
+          <div class="dp-track"><div class="dp-fill" style="width:94%;background:#A8C428"></div></div>
+        </div>
+        <div class="dp-bar-row">
+          <span class="dp-bar-lbl">APR</span>
+          <div class="dp-track"><div class="dp-fill" style="width:72%;background:#6B1FC8"></div></div>
+        </div>
+        <div class="dp-bar-row">
+          <span class="dp-bar-lbl">MAY</span>
+          <div class="dp-track"><div class="dp-fill" style="width:88%;background:#6B1FC8"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- section indicator -->
+    <div class="ruler">
+      <div class="ruler-item"><span class="ruler-num">01</span><div class="ruler-dot active"></div></div>
+      <div class="ruler-item"><span class="ruler-num">02</span><div class="ruler-dot"></div></div>
+      <div class="ruler-item"><span class="ruler-num">03</span><div class="ruler-dot"></div></div>
+      <div class="ruler-item"><span class="ruler-num">04</span><div class="ruler-dot"></div></div>
+    </div>
+
+    <!-- hero content — max-width keeps text left of ornaments -->
+    <div class="hero-content">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        Data, Design, Story
+      </div>
+
+      <h1 class="hero-headline">
+        Your Data<br />
+        Deserves to<br />
+        <span class="lime-bg">Be Heard.</span>
+      </h1>
+
+      <p class="hero-sub">
+        We turn raw numbers into <span class="hl">decisions that move</span>.
+        From infographics and pitch decks to ML models,
+        dashboards, and digital products — we make data land.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#cta" class="btn-secondary">
+          Start a Project
+          <div class="btn-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="side-ruler">
+      <div class="side-ruler-line"></div>
+      <span>1080</span>
+      <div class="side-ruler-line"></div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      scroll to explore
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header">
+      <div class="services-header-left">
+        <div class="section-label">
+          <span class="section-num">02 — Services</span>
+          <div class="section-line"></div>
+        </div>
+        <h2 class="section-title">
+          Eight Ways We<br /><span class="accent">Rocket</span> Your Data.
+        </h2>
+      </div>
+      <p class="services-desc">
+        From the moment data exists to the moment it creates impact —
+        we cover every stage of the journey.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon-wrap">📊</div>
+        <span class="service-num">01</span>
+        <div class="service-name">Data Processing</div>
+        <p class="service-desc">Clean, transform, and structure raw data into analysis-ready assets.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🎨</div>
+        <span class="service-num">02</span>
+        <div class="service-name">Data Visualization & Infographics</div>
+        <p class="service-desc">Charts and visual systems that make complexity instantly readable.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">📽️</div>
+        <span class="service-num">03</span>
+        <div class="service-name">Data Storytelling & Pitch Deck</div>
+        <p class="service-desc">Narrative-driven decks that turn findings into funding decisions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🤖</div>
+        <span class="service-num">04</span>
+        <div class="service-name">Machine Learning</div>
+        <p class="service-desc">Predictive models and AI solutions built for real business problems.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🖥️</div>
+        <span class="service-num">05</span>
+        <div class="service-name">Web Dashboard</div>
+        <p class="service-desc">Interactive dashboards that give your team live, actionable insight.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">⚡</div>
+        <span class="service-num">06</span>
+        <div class="service-name">Web Application</div>
+        <p class="service-desc">Fast, scalable apps built around your data workflows and users.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🌐</div>
+        <span class="service-num">07</span>
+        <div class="service-name">Website Design & Build</div>
+        <p class="service-desc">Purposeful websites that convert visitors into believers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🚀</div>
+        <span class="service-num">08</span>
+        <div class="service-name">Brand Consultancy</div>
+        <p class="service-desc">Identity, voice, and visual language built to last and be remembered.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto">
+    <div class="manifesto-left">
+      <div class="manifesto-deco"></div>
+      <div class="section-label" style="margin-bottom:36px">
+        <span class="section-num">03 — Philosophy</span>
+        <div class="section-line"></div>
+      </div>
+      <h2 class="manifesto-quote">
+        Data Without<br />
+        <span class="accent">Story</span> Is Just<br />
+        <span class="lime">Noise.</span>
+      </h2>
+      <p class="manifesto-body">
+        Most data never gets acted on. Not because it's wrong —
+        but because no one made it <span class="hl">human</span>.
+        We close that gap.
+      </p>
+      <p class="manifesto-body">
+        At <span class="hl">The Rocket Design</span>, every project starts with a question:
+        what decision does this data need to drive? Then we build backwards —
+        choosing the right model, the right visual, the right story
+        to make that decision happen.
+      </p>
+      <p class="manifesto-body">
+        We work with analysts, founders, NGOs, and enterprises.
+        The common thread: they all needed their data to <span class="hl">move people</span>.
+      </p>
+    </div>
+
+    <div class="manifesto-right">
+      <div class="stat-row">
+        <div class="stat-number">8<span class="unit">+</span></div>
+        <div class="stat-label">Service disciplines under one roof</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-number">3<span class="unit">x</span></div>
+        <div class="stat-label">Faster insight-to-action with our storytelling framework</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-number">100<span class="unit">%</span></div>
+        <div class="stat-label">Projects built around your audience, not just your data</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="process-header">
+      <div>
+        <div class="section-label">
+          <span class="section-num">04 — How We Work</span>
+          <div class="section-line"></div>
+        </div>
+        <h2 class="section-title">From Raw Data to<br /><span class="accent">Real Impact.</span></h2>
+      </div>
+      <p class="process-header-right">Four stages.<br />Zero guesswork.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-index">01</div>
+        <div class="step-title">Discover</div>
+        <p class="step-desc">We map your data landscape, goals, and audience. No assumptions — just clarity.</p>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="process-step">
+        <div class="step-index">02</div>
+        <div class="step-title">Frame</div>
+        <p class="step-desc">We define the story worth telling and the right medium to tell it in.</p>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="process-step">
+        <div class="step-index">03</div>
+        <div class="step-title">Build</div>
+        <p class="step-desc">Design, engineering, and machine learning — executed with precision.</p>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="process-step">
+        <div class="step-index">04</div>
+        <div class="step-title">Launch</div>
+        <p class="step-desc">We ship, present, and stay until your audience has acted on it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-bg-circle"></div>
+
+    <div class="cta-badge">🚀 Ready when you are</div>
+
+    <h2 class="cta-headline">
+      Let's Turn Your<br />
+      Data Into a<br />
+      <span class="accent">Rocket.</span>
+    </h2>
+    <p class="cta-sub">
+      Tell us what you're working on. We'll tell you exactly how to make it land.
+    </p>
+
+    <div class="cta-buttons">
+      <a href="mailto:hello@therocketdesign.com" class="btn-primary-light">Start a Project</a>
+      <a href="#services" class="btn-outline">See Our Services</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="Asset 1.png" alt="The Rocket Design" class="footer-logo" />
+    <span class="footer-tagline">Data, Design, Story.</span>
+    <span class="footer-copy">© 2026 The Rocket Design. All rights reserved.</span>
+  </footer>
+
+</body>
+</html>

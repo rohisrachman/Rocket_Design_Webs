@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panduan Prompt dan Pengembangan Website The Rocket Design</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #141414;
+      background: #f3f1ec;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px;
+      background:
+        linear-gradient(rgba(18, 18, 18, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 18, 18, 0.045) 1px, transparent 1px),
+        #f7f5ef;
+      background-size: 38px 38px;
+    }
+
+    .cover {
+      min-height: 720px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 2px solid #141414;
+      margin-bottom: 34px;
+    }
+
+    .label {
+      display: inline-block;
+      width: fit-content;
+      border: 1px solid rgba(107, 31, 200, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: #6b1fc8;
+      background: rgba(255, 255, 255, 0.68);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 24px 0 18px;
+      font-size: 64px;
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+    }
+
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 28px;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 11px;
+    }
+
+    ul,
+    ol {
+      margin: 8px 0 14px 21px;
+      padding: 0;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(107, 31, 200, 0.09);
+      color: #4d1396;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      border: 1px solid rgba(20, 20, 20, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      background: rgba(255, 255, 255, 0.68);
+      page-break-inside: avoid;
+    }
+
+    th,
+    td {
+      vertical-align: top;
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      padding: 9px 10px;
+      font-size: 12.5px;
+    }
+
+    th {
+      background: rgba(191, 227, 29, 0.32);
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .accent {
+      color: #6b1fc8;
+    }
+
+    .muted {
+      color: #5f5b55;
+    }
+
+    .callout {
+      border-left: 5px solid #bfe31d;
+      padding: 12px 14px;
+      margin: 16px 0;
+      background: rgba(255, 255, 255, 0.72);
+      page-break-inside: avoid;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid rgba(20, 20, 20, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.7);
+      page-break-inside: avoid;
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(20, 20, 20, 0.18);
+      color: #66615b;
+      font-size: 12px;
+    }
+
+    @media print {
+      .page {
+        padding: 0;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="cover">
+      <span class="label">The Rocket Design</span>
+      <h1>Panduan Prompt dan Pengembangan Website<span class="accent">.</span></h1>
+      <p class="muted">
+        Dokumen kerja untuk menulis prompt yang lebih presisi saat mengembangkan website
+        berbasis Next.js, React, dan Tailwind CSS.
+      </p>
+      <p class="muted">Versi: 27 Mei 2026</p>
+    </section>
+
+    <section>
+      <h2>1. Cara Berpikir Saat Prompting</h2>
+      <p>
+        Prompt yang baik tidak hanya menyebut “buat lebih bagus”. Prompt harus menjelaskan
+        tujuan bisnis, target pengguna, struktur halaman, gaya visual, prioritas konten,
+        batasan teknis, dan kriteria keberhasilan.
+      </p>
+      <div class="callout">
+        <strong>Formula singkat:</strong> konteks + tujuan + target user + perubahan spesifik +
+        batasan teknis + output yang diharapkan + cara validasi.
+      </div>
+      <pre>Contoh:
+Saya sedang membangun website agency data-design bernama The Rocket Design.
+Target user: founder, analis, NGO, dan enterprise team yang butuh dashboard, deck, ML, dan data storytelling.
+Tolong desain ulang section Services agar terasa seperti technical editorial poster: grid, nomor layanan, ikon data, hover state halus.
+Gunakan Next.js App Router, React component, Tailwind utility, tanpa library UI baru.
+Pastikan mobile 360px tetap rapi dan build Next.js berhasil.</pre>
+    </section>
+
+    <section>
+      <h2>2. Istilah Teknis Website yang Berguna untuk Prompt</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Istilah</th>
+            <th>Makna Praktis</th>
+            <th>Cara Memakai di Prompt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Information Architecture</code></td>
+            <td>Susunan informasi, section, halaman, dan alur baca.</td>
+            <td>“Audit information architecture agar user cepat memahami layanan utama.”</td>
+          </tr>
+          <tr>
+            <td><code>Visual Hierarchy</code></td>
+            <td>Prioritas visual melalui ukuran, jarak, warna, dan kontras.</td>
+            <td>“Perkuat visual hierarchy hero agar headline, subcopy, dan CTA terbaca berurutan.”</td>
+          </tr>
+          <tr>
+            <td><code>Above the Fold</code></td>
+            <td>Area yang terlihat sebelum user scroll.</td>
+            <td>“Pastikan value proposition terlihat jelas above the fold di desktop dan mobile.”</td>
+          </tr>
+          <tr>
+            <td><code>CTA</code></td>
+            <td>Call to Action, tombol/aksi utama.</td>
+            <td>“Buat CTA primer untuk Start a Project dan CTA sekunder untuk Explore Services.”</td>
+          </tr>
+          <tr>
+            <td><code>Conversion Path</code></td>
+            <td>Jalur user dari memahami produk sampai menghubungi bisnis.</td>
+            <td>“Rancang conversion path dari hero ke services, proof, process, lalu contact.”</td>
+          </tr>
+          <tr>
+            <td><code>Responsive Layout</code></td>
+            <td>Layout adaptif di mobile, tablet, dan desktop.</td>
+            <td>“Gunakan grid 1 kolom mobile, 2 kolom tablet, 4 kolom desktop.”</td>
+          </tr>
+          <tr>
+            <td><code>Breakpoint</code></td>
+            <td>Titik perubahan layout, seperti <code>sm</code>, <code>md</code>, <code>lg</code>.</td>
+            <td>“Atur card service menjadi 1 kolom sebelum md dan 4 kolom di lg.”</td>
+          </tr>
+          <tr>
+            <td><code>Design Token</code></td>
+            <td>Nilai desain konsisten: warna, spacing, radius, shadow, font.</td>
+            <td>“Gunakan token warna purple #6B1FC8 dan lime #BFE31D secara konsisten.”</td>
+          </tr>
+          <tr>
+            <td><code>Componentization</code></td>
+            <td>Memecah UI menjadi komponen reusable.</td>
+            <td>“Pecah page menjadi Header, Hero, Services, Process, Contact, Footer.”</td>
+          </tr>
+          <tr>
+            <td><code>Props</code></td>
+            <td>Data yang dikirim ke komponen React.</td>
+            <td>“Buat ServiceCard menerima props icon, title, description, dan index.”</td>
+          </tr>
+          <tr>
+            <td><code>State</code></td>
+            <td>Data interaktif di komponen, misalnya menu mobile terbuka/tutup.</td>
+            <td>“Gunakan state untuk toggle mobile navigation.”</td>
+          </tr>
+          <tr>
+            <td><code>Accessibility / a11y</code></td>
+            <td>Kemudahan akses untuk keyboard, screen reader, dan kontras visual.</td>
+            <td>“Pastikan tombol punya aria-label, focus ring, dan kontras teks cukup.”</td>
+          </tr>
+          <tr>
+            <td><code>SEO Metadata</code></td>
+            <td>Title, description, Open Graph, dan struktur heading untuk mesin pencari.</td>
+            <td>“Tambahkan metadata SEO untuk jasa data visualization dan dashboard.”</td>
+          </tr>
+          <tr>
+            <td><code>Performance Budget</code></td>
+            <td>Batas ukuran JS, gambar, dan waktu load.</td>
+            <td>“Optimalkan gambar hero, gunakan Next/Image, dan hindari dependency UI berat.”</td>
+          </tr>
+          <tr>
+            <td><code>Static Generation</code></td>
+            <td>Halaman dirender saat build, cepat dan cocok untuk landing page.</td>
+            <td>“Pertahankan homepage sebagai static page jika belum butuh data dinamis.”</td>
+          </tr>
+          <tr>
+            <td><code>Content Model</code></td>
+            <td>Struktur data untuk konten seperti layanan, proses, testimonial.</td>
+            <td>“Buat array data untuk services agar mudah diedit tanpa mengulang markup.”</td>
+          </tr>
+          <tr>
+            <td><code>Microcopy</code></td>
+            <td>Teks kecil di tombol, label, badge, dan instruksi.</td>
+            <td>“Perbaiki microcopy agar terdengar profesional, ringkas, dan spesifik.”</td>
+          </tr>
+          <tr>
+            <td><code>Motion Design</code></td>
+            <td>Animasi transisi, reveal, hover, dan scroll behavior.</td>
+            <td>“Tambahkan motion ringan untuk chart cards tanpa mengganggu performa.”</td>
+          </tr>
+          <tr>
+            <td><code>Design QA</code></td>
+            <td>Pengecekan visual akhir: overlap, spacing, responsive, warna, konsistensi.</td>
+            <td>“Lakukan design QA untuk viewport 360, 768, 1440 px.”</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Bahasa Visual yang Cocok untuk Website Ini</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Arah Desain</h3>
+          <ul>
+            <li>Editorial technical poster.</li>
+            <li>Grid, compass, radar rings, dan measurement marks.</li>
+            <li>Tipografi besar, tebal, dan percaya diri.</li>
+            <li>Aksen warna ungu dan lime sebagai sinyal data/aksi.</li>
+            <li>Card data floating untuk menunjukkan analytics dan dashboard.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Yang Perlu Dihindari</h3>
+          <ul>
+            <li>Hero seperti template SaaS generik.</li>
+            <li>Stock photo gelap yang tidak menjelaskan layanan.</li>
+            <li>Terlalu banyak gradient dekoratif tanpa fungsi.</li>
+            <li>Copywriting terlalu abstrak dan tidak menjual layanan nyata.</li>
+            <li>Card bertumpuk di dalam card tanpa struktur jelas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Template Prompt Siap Pakai</h2>
+      <h3>Prompt untuk Desain Section</h3>
+      <pre>Tolong redesign section [nama section] untuk website The Rocket Design.
+Tujuan section: [jelaskan tujuan bisnis].
+Target user: founder, analyst, NGO, dan enterprise team.
+Gaya visual: technical editorial poster, grid system, compass/radar geometry, purple-lime accents, premium data studio.
+Teknis: Next.js App Router, React component, Tailwind CSS, tanpa dependency UI baru.
+Responsif: mobile 360px, tablet 768px, desktop 1440px.
+Kriteria selesai: tidak ada overlap, CTA jelas, build berhasil, dan struktur komponen mudah diedit.</pre>
+
+      <h3>Prompt untuk Copywriting</h3>
+      <pre>Tolong rewrite copy website The Rocket Design agar lebih jelas dan conversion-focused.
+Tone: profesional, tajam, percaya diri, tidak terlalu marketing.
+Audience: pemilik bisnis, analis data, NGO, enterprise decision maker.
+Fokus layanan: data processing, visualization, storytelling, pitch deck, ML, dashboard, web app, brand consultancy.
+Output: headline, subheadline, CTA, microcopy, dan 3 variasi alternatif.
+Batasan: jangan terlalu abstrak, sebutkan manfaat bisnis yang konkret.</pre>
+
+      <h3>Prompt untuk Audit UI/UX</h3>
+      <pre>Audit UI/UX homepage ini dari perspektif conversion, readability, responsive design, dan accessibility.
+Cari masalah pada visual hierarchy, spacing, CTA, mobile navigation, section order, dan copy clarity.
+Berikan findings dengan prioritas: high, medium, low.
+Setelah itu berikan patch kode untuk memperbaiki masalah paling penting.</pre>
+
+      <h3>Prompt untuk Implementasi Fitur</h3>
+      <pre>Tambahkan fitur [nama fitur] ke website ini.
+Gunakan pola kode yang sudah ada di app/page.jsx dan app/globals.css.
+Jangan ubah dependency kecuali benar-benar perlu.
+Pastikan component reusable, data-driven, responsive, dan build Next.js tetap berhasil.
+Setelah selesai, jalankan npm run build dan jelaskan file yang berubah.</pre>
+    </section>
+
+    <section>
+      <h2>5. Saran Struktur Website</h2>
+      <p>Struktur homepage yang disarankan untuk The Rocket Design:</p>
+      <ol>
+        <li><strong>Hero:</strong> value proposition “Data. Story. Impact.” dengan CTA primer.</li>
+        <li><strong>Services:</strong> 8 layanan utama, masing-masing dengan manfaat praktis.</li>
+        <li><strong>Proof / Outcomes:</strong> metrik, studi kasus singkat, atau before-after data.</li>
+        <li><strong>Process:</strong> Discover, Frame, Build, Launch.</li>
+        <li><strong>Work Samples:</strong> preview dashboard, infografis, deck, dan web app.</li>
+        <li><strong>About / Founder:</strong> profil singkat, positioning, dan cara kerja.</li>
+        <li><strong>FAQ:</strong> timeline, harga awal, jenis data, revisi, dan deliverables.</li>
+        <li><strong>Contact:</strong> form singkat, email, dan CTA untuk konsultasi.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>6. Saran Struktur Folder Kode</h2>
+      <pre>app/
+  layout.jsx
+  page.jsx
+  globals.css
+components/
+  Header.jsx
+  Hero.jsx
+  Services.jsx
+  Process.jsx
+  WorkSamples.jsx
+  Contact.jsx
+  Footer.jsx
+data/
+  services.js
+  process.js
+  testimonials.js
+public/
+  assets/
+    logo.png
+    profile.png
+    case-study-dashboard.png
+    case-study-infographic.png</pre>
+      <p>
+        Untuk saat ini, satu file <code>app/page.jsx</code> masih bisa diterima karena websitenya kecil.
+        Namun jika mulai banyak section, sebaiknya pindahkan komponen ke folder <code>components/</code>
+        dan data konten ke folder <code>data/</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Fitur yang Disarankan</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Fitur</th>
+            <th>Manfaat</th>
+            <th>Prioritas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Portfolio / Work Samples</td>
+            <td>Membuktikan kualitas desain, dashboard, deck, dan data product.</td>
+            <td>Tinggi</td>
+          </tr>
+          <tr>
+            <td>Case Study Page</td>
+            <td>Menjelaskan masalah, proses, solusi, dan hasil proyek.</td>
+            <td>Tinggi</td>
+          </tr>
+          <tr>
+            <td>Contact Form</td>
+            <td>Mengurangi friksi dibanding hanya mailto link.</td>
+            <td>Tinggi</td>
+          </tr>
+          <tr>
+            <td>Service Detail Pages</td>
+            <td>SEO lebih kuat untuk tiap layanan: dashboard, ML, pitch deck, dll.</td>
+            <td>Menengah</td>
+          </tr>
+          <tr>
+            <td>FAQ Section</td>
+            <td>Menjawab keberatan umum sebelum user menghubungi.</td>
+            <td>Menengah</td>
+          </tr>
+          <tr>
+            <td>Animated Data Cards</td>
+            <td>Memberi rasa interaktif tanpa membuat website berat.</td>
+            <td>Menengah</td>
+          </tr>
+          <tr>
+            <td>Blog / Insight</td>
+            <td>Membangun authority di data storytelling dan dashboard design.</td>
+            <td>Rendah-Menengah</td>
+          </tr>
+          <tr>
+            <td>Analytics Tracking</td>
+            <td>Mengukur klik CTA, scroll depth, dan conversion.</td>
+            <td>Tinggi setelah launch</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>8. Roadmap Pengembangan</h2>
+      <h3>Fase 1: Fondasi Landing Page</h3>
+      <ul>
+        <li>Rapikan komponen dan data konten.</li>
+        <li>Finalisasi copywriting layanan dan CTA.</li>
+        <li>Pastikan responsive design rapi di mobile.</li>
+        <li>Tambahkan metadata SEO dan Open Graph image.</li>
+      </ul>
+
+      <h3>Fase 2: Kredibilitas dan Konversi</h3>
+      <ul>
+        <li>Tambahkan portfolio dan 2-3 case study.</li>
+        <li>Bangun contact form dengan validasi.</li>
+        <li>Tambahkan FAQ dan testimonial.</li>
+        <li>Pasang analytics untuk event CTA.</li>
+      </ul>
+
+      <h3>Fase 3: Scale Content dan SEO</h3>
+      <ul>
+        <li>Buat halaman detail untuk tiap service.</li>
+        <li>Buat blog/insight untuk data storytelling, dashboard, dan ML product.</li>
+        <li>Optimasi image, sitemap, robots.txt, dan schema markup.</li>
+        <li>Pertimbangkan CMS ringan jika konten sering berubah.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Checklist Sebelum Publish</h2>
+      <ul>
+        <li><code>npm run build</code> berhasil tanpa error.</li>
+        <li>Homepage rapi di 360px, 768px, 1024px, dan 1440px.</li>
+        <li>Semua CTA mengarah ke email/form yang benar.</li>
+        <li>Logo punya alt text yang tepat.</li>
+        <li>Heading hanya satu <code>h1</code> utama.</li>
+        <li>Kontras tombol dan teks aman dibaca.</li>
+        <li>Gambar memakai <code>next/image</code> jika relevan.</li>
+        <li>Metadata title dan description sudah spesifik.</li>
+        <li>Tidak ada aset referensi yang tidak sengaja tampil di UI.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. Prompt Master untuk Iterasi Berikutnya</h2>
+      <pre>Saya sedang mengembangkan website The Rocket Design, agency yang menggabungkan data processing, data visualization, storytelling, pitch deck, machine learning, dashboard, web app, dan brand consultancy.
+Tech stack: Next.js App Router, React, Tailwind CSS, lucide-react, static landing page.
+Visual direction: technical editorial poster, grid system, compass/radar geometry, data cards, bold typography, purple #6B1FC8, lime #BFE31D, off-white background.
+Tolong [tugas spesifik].
+Jaga agar desain profesional, responsive, tidak generic SaaS, tidak memakai gambar referensi sebagai tempelan, dan build Next.js tetap berhasil.
+Setelah implementasi, jalankan npm run build dan jelaskan file yang berubah.</pre>
+    </section>
+
+    <p class="footer-note">
+      Dokumen ini dibuat sebagai panduan internal untuk membantu prompting, desain, dan pengembangan
+      website The Rocket Design secara lebih presisi.
+    </p>
+  </main>
+</body>
+</html>

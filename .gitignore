@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# test / coverage
+/coverage
+
+# misc
+.DS_Store
+*.pem
+
+# debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env
+.env*.local
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# typescript build info
+*.tsbuildinfo
+
+# excluded personal photo assets
+public/assets/profile.png
+public/assets/profile-reference.jpg
+77fb1a1d76e3b1c9f7478cdf48fe603b.jpg
+ChatGPT Image May 26, 2026 at 07_05_53 PM.png

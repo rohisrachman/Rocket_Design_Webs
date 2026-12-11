@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #f3f1ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(107, 31, 200, 0.08), transparent 28rem),
+    radial-gradient(circle at 72% 20%, rgba(191, 227, 29, 0.12), transparent 20rem),
+    linear-gradient(rgba(18, 18, 18, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 18, 18, 0.035) 1px, transparent 1px),
+    #f3f1ec;
+  background-size: auto, auto, 56px 56px, 56px 56px, auto;
+  color: #121212;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #bfe31d;
+  color: #121212;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border border-rocket-purple/20 bg-white/60 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-rocket-purple shadow-[0_8px_28px_rgba(18,18,18,0.06)] backdrop-blur;
+}
+
+.button-primary {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-rocket-purple px-6 text-sm font-bold text-white shadow-tight transition hover:-translate-y-0.5 hover:bg-[#5617a5] focus:outline-none focus:ring-4 focus:ring-rocket-purple/20;
+}
+
+.button-secondary {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-black/10 bg-white/55 px-6 text-sm font-bold text-rocket-ink backdrop-blur transition hover:-translate-y-0.5 hover:border-black/20 hover:bg-white focus:outline-none focus:ring-4 focus:ring-black/10;
+}
+
+.dark-button {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-rocket-ink transition hover:-translate-y-0.5 hover:bg-rocket-lime focus:outline-none focus:ring-4 focus:ring-white/20;
+}
+
+.service-card {
+  @apply min-h-[220px] rounded-2xl border border-black/10 bg-white/70 p-5 shadow-[0_12px_40px_rgba(18,18,18,0.06)] backdrop-blur transition hover:-translate-y-1 hover:border-rocket-purple/25 hover:bg-white hover:shadow-tight;
+}
+
+.metric-card {
+  @apply border-b border-black/10 py-6 last:border-b-0 md:border-b-0 md:border-r md:px-6 md:last:border-r-0;
+}
+
+.technical-panel {
+  background:
+    linear-gradient(rgba(18, 18, 18, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 18, 18, 0.045) 1px, transparent 1px),
+    rgba(255, 255, 255, 0.54);
+  background-size: 42px 42px;
+}
+
+/* ── Button states ──────────────────────────────── */
+
+.button-primary-active {
+  @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#5617a5] px-6 text-sm font-bold text-white shadow-tight focus:outline-none focus:ring-4 focus:ring-rocket-purple/20;
+}
+
+.button-primary-disabled {
+  @apply inline-flex h-12 cursor-not-allowed items-center justify-center gap-2 rounded-full bg-rocket-purple/25 px-6 text-sm font-bold text-white/50;
+}
+
+/* ── Form inputs ────────────────────────────────── */
+
+.input-label {
+  @apply mb-2 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-rocket-muted;
+}
+
+.text-input {
+  @apply w-full rounded-xl border border-black/10 bg-white/70 px-4 py-3.5 text-sm text-rocket-ink placeholder:text-rocket-muted/60 backdrop-blur transition focus:border-rocket-purple focus:bg-white focus:outline-none focus:ring-4 focus:ring-rocket-purple/10;
+}
+
+.text-input-error {
+  @apply w-full rounded-xl border border-[#c13515]/40 bg-white/70 px-4 py-3.5 text-sm text-rocket-ink placeholder:text-rocket-muted/60 backdrop-blur transition focus:border-[#c13515] focus:outline-none focus:ring-4 focus:ring-[#c13515]/10;
+}
+
+/* ── Animation system ──────────────────────────── */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance — CSS-driven, no JS, runs on page load */
+  [data-hero] { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  [data-hero="1"] { animation-delay: 0ms; }
+  [data-hero="2"] { animation-delay: 100ms; }
+  [data-hero="3"] { animation-delay: 220ms; }
+  [data-hero="4"] { animation-delay: 340ms; }
+  [data-hero="5"] { animation-delay: 460ms; }
+  [data-hero="6"] { animation-delay: 560ms; }
+  [data-hero="7"] { animation-delay: 640ms; }
+
+  /* Scroll-triggered — .visible added by IntersectionObserver.
+     js-animations class is added to <html> by AnimationObserver on mount,
+     ensuring elements are visible if JS never runs. */
+  .js-animations [data-animate] { opacity: 0; transform: translateY(20px); }
+  .js-animations [data-animate].visible { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  [data-delay="1"].visible { animation-delay: 60ms; }
+  [data-delay="2"].visible { animation-delay: 120ms; }
+  [data-delay="3"].visible { animation-delay: 180ms; }
+  [data-delay="4"].visible { animation-delay: 240ms; }
+  [data-delay="5"].visible { animation-delay: 300ms; }
+  [data-delay="6"].visible { animation-delay: 360ms; }
+  [data-delay="7"].visible { animation-delay: 420ms; }
+  [data-delay="8"].visible { animation-delay: 480ms; }
+}
+
+/* ── Badge / tag ────────────────────────────────── */
+
+.badge-lime {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-rocket-lime/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-rocket-ink;
+}
+
+.badge-purple {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-rocket-purple/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-rocket-purple;
+}
+
+/* ── Marquee ticker ─────────────────────────────── */
+
+@keyframes rocket-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rocket-marquee 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
